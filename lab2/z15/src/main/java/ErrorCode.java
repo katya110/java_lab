@@ -1,6 +1,0 @@
-public enum ErrorCode {
-    INVALID_INPUT,
-    REJECTED,
-    INFRASTRUCTURE_ERROR,
-    INTERNAL_ERROR
-}

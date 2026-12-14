@@ -1,25 +1,26 @@
 import java.util.List;
+import java.util.Set;
 
 public class Main {
     public static void main(String[] args) {
-        Graph<String> ok = new Graph<>();
-        ok.addEdge("Math", "Algorithms");
-        ok.addEdge("Programming", "Algorithms");
-        ok.addEdge("Algorithms", "Databases");
-        ok.addEdge("Programming", "Databases");
+        Student s1 = new Student("Иван", 17, Set.of("Основы ООП"));
+        Student s2 = new Student("Анна", 20, Set.of("Базовый Java"));
+        Student s3 = new Student("Олег", 22, Set.of("Python"));
+        Course course = new Course("Продвинутый Java", 19, 20, "Базовый Java");
 
-        List<String> order = ok.topologicalOrder();
-        System.out.println("Допустимый порядок: " + order);
+        Rule ageRule = new AgeRule(18);
+        Rule prereqRule = new PrerequisiteRule();
+        Rule capacityRule = new CapacityRule();
+        
+        Rule rootRule = new AllOfRule(List.of(
+            capacityRule,
+            new AnyOfRule(List.of(prereqRule, ageRule))
+        ));
 
-        Graph<String> bad = new Graph<>();
-        bad.addEdge("A", "B");
-        bad.addEdge("B", "C");
-        bad.addEdge("C", "A");
+        CourseHubEngine engine = new CourseHubEngine(rootRule);
 
-        try {
-            bad.topologicalOrder();
-        } catch (IllegalStateException e) {
-            System.out.println("Ошибка: " + e.getMessage());
-        }
+        engine.processEnrollment(s1, course);
+        engine.processEnrollment(s2, course);
+        engine.processEnrollment(s3, course);
     }
 }

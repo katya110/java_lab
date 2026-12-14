@@ -1,29 +1,17 @@
-import java.util.Arrays;
-import java.util.HashSet;
-import java.util.Set;
+import java.util.Map;
 
 public class Main {
     public static void main(String[] args) {
-        InvertedIndex index = new InvertedIndex();
+        Map<String, NotificationHandler> registry = Map.of(
+            "EMAIL_PROMO", new EmailHandler("promo.mail.ru"),
+            "EMAIL_SYSTEM", new EmailHandler("sys.mail.ru"),
+            "PUSH_ALERT", new PushHandler()
+        );
 
-        Tag java = new Tag("java");
-        Tag oop = new Tag("oop");
-        Tag spring = new Tag("spring");
-        Tag python = new Tag("python");
+        NotificationDispatcher dispatcher = new NotificationDispatcher(registry);
 
-        index.addCourse("CS101", new HashSet<>(Arrays.asList(java, oop)));
-        index.addCourse("CS102", new HashSet<>(Arrays.asList(python, oop)));
-        index.addCourse("CS103", new HashSet<>(Arrays.asList(java, spring)));
-        index.print();
-
-        System.out.println();
-        System.out.println("Поиск по тегам [java, oop]: " + index.findByTags(new HashSet<>(Arrays.asList(java, oop))));
-        System.out.println("Поиск по тегам [java]: " + index.findByTags(new HashSet<>(Arrays.asList(java))));
-        System.out.println("Поиск по тегам [python, spring]: " + index.findByTags(new HashSet<>(Arrays.asList(python, spring))));
-
-        System.out.println();
-        System.out.println("Удаляем CS101:");
-        index.removeCourse("CS101");
-        index.print();
+        dispatcher.dispatch("EMAIL_PROMO", "student", "Скидка на обучение!");
+        dispatcher.dispatch("EMAIL_SYSTEM", "admin", "Сервер перезагружен.");
+        dispatcher.dispatch("PUSH_ALERT", "phone-123", "Сработала сигнализация!");
     }
 }

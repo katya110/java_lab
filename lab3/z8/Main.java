@@ -1,19 +1,16 @@
-import java.util.Arrays;
-import java.util.List;
-
 public class Main {
     public static void main(String[] args) {
-        List<Integer> numbers = Arrays.asList(3, 7, 2, 9, 4);
-        System.out.println("Максимум в Integer: " + MaxFinder.max(numbers));
-
-        List<String> words = Arrays.asList("Java", "Python", "C++", "Go");
-        System.out.println("Максимум в String: " + MaxFinder.max(words));
-
-        List<Course> courses = Arrays.asList(
-            new Course("Java", 40),
-            new Course("Python", 30),
-            new Course("C++", 50)
-        );
-        System.out.println("Максимум в Course: " + MaxFinder.max(courses));
+        System.out.println("Сценарий 1: Работа с ReadOnly репозиторием");
+        CourseReader readOnlyRepo = new ReadOnlyCourseRepository();
+        Course course1 = readOnlyRepo.getById("1");
+        System.out.println("Успешно прочитан курс: " + course1.name());
+        System.out.println("Внимание: Метод save() недоступен. Нарушение LSP предотвращено на этапе компиляции.");
+        
+        System.out.println();
+        
+        System.out.println("Сценарий 2: Работа с Mutable репозиторием");
+        CourseRepository mutableRepo = new MutableCourseRepository();
+        Course course2 = mutableRepo.getById("2");
+        mutableRepo.save(new Course("2", "Продвинутый Java"));
     }
 }

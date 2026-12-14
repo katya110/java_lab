@@ -1,9 +1,23 @@
 public class Main {
     public static void main(String[] args) {
-        UnsafeRemove.demo();
-        System.out.println();
-        SafeRemove.viaIterator();
-        System.out.println();
-        SafeRemove.viaRemoveIf();
+        System.out.println("1. Identifiable: Интерфейс.");
+        System.out.println("Мотивировка: Отражает просто способность объекта (возвращать ID), не занимает слот наследования.");
+        System.out.println("Цена изменения: Высокая, так как добавление нового метода сломает все классы.\n");
+        
+        System.out.println("2. CoursePolicy: Интерфейс.");
+        System.out.println("Мотивировка: Чистое поведение (стратегия). Нет общего состояния.");
+        System.out.println("Цена изменения: Высокая при изменении сигнатуры проверки.\n");
+        
+        System.out.println("3. BaseEntity: Абстрактный класс.");
+        System.out.println("Мотивировка: Инкапсулирует общее состояние (поле id) и код для его обработки.");
+        System.out.println("Цена изменения: Жесткая связь, изменение может сломать всех наследников.\n");
+        
+        System.out.println("4. Formatter: Интерфейс.");
+        System.out.println("Мотивировка: Контракт для полиморфизма. Разные форматы не имеют общих полей.");
+        System.out.println("Цена изменения: При добавлении метода придется переписывать все форматтеры.\n");
+        
+        System.out.println("5. ClockProvider: Интерфейс.");
+        System.out.println("Мотивировка: Абстракция над системным временем, чтобы подменять его в тестах.");
+        System.out.println("Цена изменения: Низкая, контракт из одного стабильного метода.");
     }
 }

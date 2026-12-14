@@ -1,7 +1,0 @@
-public enum EnrollmentResult {
-    ACCEPTED,
-    REJECTED_STATUS,
-    REJECTED_CAPACITY,
-    REJECTED_PREREQ,
-    REJECTED_REPEAT
-}

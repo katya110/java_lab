@@ -1,0 +1,20 @@
+spring:
+  application:
+    name: repair-service
+  datasource:
+    url: ${REPAIR_DB_URL:jdbc:postgresql://localhost:5432/repair_db}
+    username: ${REPAIR_DB_USERNAME:repair}
+    password: ${REPAIR_DB_PASSWORD:repair}
+    driver-class-name: org.postgresql.Driver
+  sql:
+    init:
+      mode: always
+      schema-locations: classpath:schema.sql
+
+server:
+  port: 8080
+
+repair:
+  sla:
+    normal: 48h
+    urgent: 8h

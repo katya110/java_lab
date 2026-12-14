@@ -1,32 +1,13 @@
 public class Main {
     public static void main(String[] args) {
-        LruCache<String, Integer> cache = new LruCache<>(3);
+        Course c1 = new Course("Базовый Java", new OnlineFormat(), new FreePolicy());
+        Course c2 = new Course("Архитектура ПО", new ClassroomFormat(), new FixedPolicy());
+        
+        // Демонстрация добавления новых вариантов
+        Course c3 = new Course("Проектирование VR", new VrFormat(), new InstallmentPolicy());
 
-        cache.put("A", 1);
-        cache.put("B", 2);
-        cache.put("C", 3);
-        cache.print();
-
-        cache.get("A");
-        cache.print();
-
-        cache.put("D", 4);
-        cache.print();
-
-        cache.get("B");
-        cache.put("E", 5);
-        cache.print();
-
-        try {
-            cache.put(null, 99);
-        } catch (IllegalArgumentException e) {
-            System.out.println("Null-политика: " + e.getMessage());
-        }
-
-        try {
-            cache.get(null);
-        } catch (IllegalArgumentException e) {
-            System.out.println("Null-политика: " + e.getMessage());
-        }
+        c1.showInfo();
+        c2.showInfo();
+        c3.showInfo();
     }
 }
